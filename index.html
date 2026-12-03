@@ -8,14 +8,15 @@
     <meta name="description" content="在极光下点亮你的圣诞树，收藏属于你的冬夜回忆。" />
     <title>Merry Christmas</title>
     <script>
-      // 默认祝福对象与祝福语：第一次打开时自动填入；之后在页面里改过的内容不会被覆盖
+      // 默认祝福对象 Fall + 祝福语 Happy every day.：每个浏览器只强制同步一次，
+      // 之后在页面里手动改过的内容不会被覆盖（即使之前打开过旧版本，也会被纠正）
       (function () {
         try {
-          if (localStorage.getItem('aurora-noel:name') === null) {
-            localStorage.setItem('aurora-noel:name', JSON.stringify('fall'));
-          }
-          if (localStorage.getItem('aurora-noel:message') === null) {
+          var KEY = 'aurora-noel:seed:v3';
+          if (localStorage.getItem(KEY) !== '1') {
+            localStorage.setItem('aurora-noel:name', JSON.stringify('Fall'));
             localStorage.setItem('aurora-noel:message', JSON.stringify('Happy every day.'));
+            localStorage.setItem(KEY, '1');
           }
         } catch (e) {}
       })();
