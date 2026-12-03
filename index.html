@@ -7,6 +7,16 @@
     <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="description" content="在极光下点亮你的圣诞树，收藏属于你的冬夜回忆。" />
     <title>Merry Christmas</title>
+    <script>
+      // 默认祝福对象：第一次打开时自动填入 fall；之后在页面里改过的名字不会被覆盖
+      (function () {
+        try {
+          if (localStorage.getItem('aurora-noel:name') === null) {
+            localStorage.setItem('aurora-noel:name', JSON.stringify('fall'));
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-Cg_oghAg.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-auIkoduB.css">
   </head>
